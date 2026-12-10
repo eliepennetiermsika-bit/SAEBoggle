@@ -1,6 +1,6 @@
 FROM php:8.3-apache
 
-ENV APACHE_DOCUMENT_ROOT=/var/www/html/Site_production
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/Site_production_temp
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libpq-dev \
