@@ -56,7 +56,7 @@
             <input type="submit" value="Sending the mail"><br>
         </form>
         <br>
-        <?= htmlspecialchars($errorMessage) ?>
+        <?= htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8') ?>
     </main>
     
 </body>
