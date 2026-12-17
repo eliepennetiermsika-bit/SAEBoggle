@@ -6,7 +6,6 @@
     $newRecupMail = '';
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        verifier_csrf();
         $action = $_POST["action"];
         switch($action) {
             case "home":
@@ -60,7 +59,6 @@
     <body>
         <h1 class="logo">Boggle : Online</h1>
         <form class="accueil" action="#" method="post">
-            <input type="hidden" name="csrf" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="action" value="home">
             <button type="submit" value="Home" aria-label="Retour à l'accueil"></button>
         </form>
