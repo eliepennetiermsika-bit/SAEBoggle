@@ -17,6 +17,7 @@
 
     if (!$userAccount) {
         header("Location:connexion.php");
+        error_log('reset: refus regex, type=' . gettype($token) . ' len=' . (is_string($token) ? strlen($token) : 'n/a'));
         exit();
     }
 
@@ -40,10 +41,12 @@
                 throw $e;
             }
             header('Location:connexion.php');
+            error_log('reset: aucun jeton valide en base pour hash=' . substr($tokenhash, 0, 8));
             exit();
         }
     }elseif ($_SERVER['REQUEST_METHOD'] !== 'GET') {
         header("Location:connexion.php");
+        error_log('reset: consommation échouée');
         exit();
     }
 ;    
