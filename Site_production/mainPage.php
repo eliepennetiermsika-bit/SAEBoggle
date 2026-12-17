@@ -1,6 +1,7 @@
 <?php
     require __DIR__.'/db.php';
     require __DIR__.'/auth.php'; 
+    require __DIR__.'/protection.php';
     exiger_connexion();
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {

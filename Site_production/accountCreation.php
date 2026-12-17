@@ -1,5 +1,6 @@
 <?php
     require __DIR__.'/db.php';
+    require __DIR__.'/protection.php';
 
     $errorMessage = '';
     $newUsername = '';

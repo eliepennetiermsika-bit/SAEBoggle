@@ -2,6 +2,7 @@
     require __DIR__.'/db.php';
     require __DIR__.'/auth.php';
     require __DIR__.'/verouillage.php';
+    require __DIR__.'/protection.php';
 
     $username = '';
 
