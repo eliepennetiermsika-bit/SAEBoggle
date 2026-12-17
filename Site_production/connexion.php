@@ -10,7 +10,7 @@
         verifier_csrf();
         $username = $_POST['username'] ?? '';
         if ($username !== '') {
-            $requete = $pdo->prepare('SELECT * FROM utilisateur WHERE username = ?');
+            $requete = $pdo->prepare('SELECT * FROM public.utilisateur WHERE username = ?');
             $requete->execute([$username]);
             $compte = $requete->fetch();
 
