@@ -72,7 +72,7 @@
                 <label for="validUsername">Entre un nom d'utilisateur valide</label><br>
                 <input type="text" id="newUsername" name="newUsername" required value='<?= htmlspecialchars($newUsername, ENT_QUOTES, 'UTF-8') ?>'><br>
                 <label for="optionalMail">(Optionel) Mail de récupération</label><br>
-                <input type="text" id="newRecupMail" name="newRecupMail" value=<?= htmlspecialchars($newRecupMail != null ? $newRecupMail : '', ENT_QUOTES, 'UTF-8') ?>><br>
+                <input type="text" id="newRecupMail" name="newRecupMail" value="<?= htmlspecialchars($newRecupMail != null ? $newRecupMail : '', ENT_QUOTES, 'UTF-8') ?>"><br>
                 <label for="confirmationMail">Confirmation du Mail de récupération</label><br>
                 <input type="text" id="confirmationNewMail" name="confirmationNewMail"><br>
                 <label for="newPassword">Entrez un mot de passe d'au minimum 15 caractere</label><br>
