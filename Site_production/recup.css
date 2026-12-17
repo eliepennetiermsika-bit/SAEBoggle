@@ -1,0 +1,153 @@
+/* Polices : Inter (titre), Kanit (texte), JetBrains Mono (logo) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@700&family=JetBrains+Mono&family=Kanit:wght@400;500&display=swap');
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box; /* padding et bordure inclus dans la largeur */
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #000;
+    font-family: 'Kanit', sans-serif;
+
+    /* Centre la carte horizontalement et verticalement */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;  /* repère pour le logo et le bouton home */
+    overflow: hidden;    /* cache ce qui dépasse du losange */
+}
+
+/* ---------- Fond : losange de carrés gris ---------- */
+/* Agrandi d'environ x1.4 pour rester proportionné à la carte plus grande */
+body::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 728px;
+    height: 728px;
+
+    background-color: #d9d9d9;
+    background-image:
+        linear-gradient(#000 8px, transparent 8px),
+        linear-gradient(90deg, #000 8px, transparent 8px);
+    background-size: 182px 182px; /* 728 / 4 = 4 carrés par côté */
+
+    transform: translate(-50%, -50%) rotate(45deg);
+    z-index: 0; /* derrière tout le reste */
+}
+
+/* ---------- Logo ---------- */
+.logo {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    z-index: 3;
+    margin: 0;
+    font: 400 clamp(2rem, 5vw, 3.4rem) 'JetBrains Mono', monospace;
+    color: #fff;
+    mix-blend-mode: difference;
+}
+
+/* ---------- Bouton accueil (maison) ---------- */
+.home-form {
+    position: absolute;
+    top: 118px;
+    right: 95px;
+    margin: 0;
+    z-index: 1;
+}
+
+.home-button {
+    width: 55px;
+    height: 68px;
+    border: none;
+    cursor: pointer;
+    background-color: #adadad;
+
+    /* clip-path découpe le carré en forme de maison (toit + corps + porte) */
+    clip-path: polygon(
+        50% 0%, 100% 45%, 85% 45%, 85% 100%,
+        60% 100%, 60% 65%, 40% 65%, 40% 100%,
+        15% 100%, 15% 45%, 0% 45%
+    );
+}
+
+.home-button:hover {
+    background-color: #fff;
+}
+
+/* ---------- Carte blanche ---------- */
+.card {
+    position: relative;
+    z-index: 1;               /* au-dessus du losange */
+    width: 500px;             /* était 350px */
+    max-width: 92vw;          /* ne dépasse jamais l'écran */
+    min-height: 520px;        /* était 368px */
+    padding: 28px 36px;       /* était 20px 25px */
+    background: #fff;
+    border: 1px solid #555;
+}
+
+.card h2 {
+    margin: 0 0 28px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 34px;          /* était 24px */
+}
+
+.card p {
+    margin: 0 0 32px;
+    font-size: 15px;          /* était 11px */
+    line-height: 1.6;
+}
+
+/* ---------- Formulaire ---------- */
+form label {
+    display: block;           /* le label prend sa propre ligne */
+    margin: 0 0 10px 10px;
+    font-size: 20px;          /* était 16px */
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    display: block;
+    width: 100%;              /* suit la largeur de la carte (était 237px fixe) */
+    height: 50px;             /* était 36px */
+    margin: 0 0 28px 0;
+    padding: 0 16px;
+    border: none;
+    border-radius: 12px;
+    background: #d9d9d9;
+    font-family: inherit;
+    font-size: 18px;          /* était 14px */
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    outline: 2px solid #00a8ff; /* retour visuel au clic */
+}
+
+input[type="submit"] {
+    height: 50px;             /* était 36px */
+    padding: 0 26px;
+    border: none;
+    border-radius: 20px;
+    background: #00a8ff;
+    color: #fff;
+    font-family: inherit;
+    font-size: 17px;          /* était 12px */
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background: #0090dd;
+}

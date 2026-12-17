@@ -1,0 +1,422 @@
+/* ==========================================================================
+   mainPage.css : page d'accueil de Boogle : Online
+   Maquette : fond noir autour, grand panneau blanc, blocs gris,
+   boutons rouge brique, bouton de déconnexion bleu.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Variables (les couleurs et tailles réutilisées partout)
+   Pour changer le look du site, il suffit de modifier ces valeurs.
+   -------------------------------------------------------------------------- */
+:root {
+    --noir:        #000000;
+    --blanc:       #ffffff;
+    --gris-bloc:   #d9d9d9;   /* fond des blocs (historique, stats, etc.) */
+    --gris-barre:  #a6a6a6;   /* fond de la barre Chats / Jouer */
+    --gris-clair:  #e6e6e6;   /* avatar */
+    --brique:      #ab5f5f;   /* boutons rouge brique */
+    --brique-fonce:#8f4848;   /* au survol */
+    --bleu:        #0a8ad8;   /* bouton Déconnexion */
+    --bleu-fonce:  #086fae;
+    --vert:        #1fff5a;   /* accepter une demande de chat */
+    --rouge:       #ff1a1a;   /* refuser une demande de chat */
+    --texte:       #1a1a1a;
+
+    --espace:      0.9rem;      /* espacement entre les blocs */
+    --rayon:       0.7rem;      /* arrondi des boutons */
+
+    /* La maquette utilise une police à chasse fixe (type JetBrains Mono).
+       Si elle n'est pas installée, le navigateur prend la suivante. */
+    --police: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Base : reset léger + page
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;   /* width/height incluent padding et bordure */
+}
+
+html {
+    background: var(--noir);  /* le fond noir autour du panneau blanc */
+    font-size: clamp(13px, 1.15vw, 32px);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: var(--espace);
+
+    background: var(--blanc);
+    color: var(--texte);
+    font-family: var(--police);
+    font-size: 1rem;
+    line-height: 1.5;
+
+    display: grid;
+    gap: var(--espace);
+
+    /* 3 colonnes : gauche (historique/dico), milieu (chat), droite (leaderboard).
+       "fr" = fraction de l'espace disponible. */
+    grid-template-columns: 1.6fr 1fr 1.4fr;
+    grid-template-rows: auto auto 1fr auto;
+
+    /* grid-template-areas dessine la page comme un plan ASCII.*/
+    grid-template-areas:
+        "titre     entete      entete"
+        "historique stats      stats"
+        "dico      chat        leaderboard"
+        "deconnexion .         .";
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Placement des blocs dans la grille
+   Chaque classe HTML reçoit sa zone avec grid-area.
+   -------------------------------------------------------------------------- */
+/* Par défaut, un élément de grille ne peut pas être plus petit que son
+   contenu, ce qui peut étirer la grille hors de l'écran. min-width: 0
+   l'autorise à se rétrécir. */
+body > * {
+    min-width: 0;
+}
+
+h1                { grid-area: titre; }
+.headerMenu       { grid-area: entete; }
+.historicMenu     { grid-area: historique; }
+.stats            { grid-area: stats; }
+.dictionnaryMenu  { grid-area: dico; }
+.demandeChat      { grid-area: chat; }
+.leaderboard      { grid-area: leaderboard; }
+form[action="logout.php"] { grid-area: deconnexion; }
+
+
+/* --------------------------------------------------------------------------
+   4. Titre "Boogle : Online"
+   Maquette : "Boogle:" en blanc sur noir, puis "Online" dans une case blanche.
+   -> dans le HTML, entoure "Online" d'un <span> (voir les explications).
+   -------------------------------------------------------------------------- */
+h1 {
+    margin: 0;
+    display: flex;
+    align-items: center;           /* texte centré verticalement dans la case noire */
+    padding: 0 1.2rem;
+    background: var(--noir);
+    color: var(--blanc);
+    font-size: 2.4rem;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+h1 span {
+    background: var(--blanc);
+    color: var(--noir);
+    padding: 0.5rem 0.6rem;
+    margin-left: 0.4rem;
+    border: 1px solid var(--noir);
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Barre de navigation (Chats / Jouer / avatar)
+   -------------------------------------------------------------------------- */
+.headerMenu {
+    display: flex;                 /* aligne les liens sur une ligne */
+    align-items: center;           /* centrés verticalement */
+    gap: var(--espace);
+    padding: var(--espace);
+    background: var(--gris-barre);
+}
+
+/* Le dernier lien (l'avatar) est poussé tout à droite */
+.headerMenu a:last-child {
+    margin-left: auto;
+}
+
+/* Les deux premiers liens ressemblent à des boutons */
+.headerMenu a:not(:last-child) {
+    padding: 0.5rem 1.6rem;
+    font-size: 1.4rem;
+}
+
+/* Avatar rond (le lien contenant l'<img>) */
+.headerMenu a:last-child {
+    display: block;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--gris-clair);
+}
+
+.headerMenu img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;             /* l'image remplit le cercle sans se déformer */
+    display: block;
+}
+
+/* Tant que src="" est vide, on cache l'icône d'image cassée */
+.headerMenu img[src=""] {
+    display: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Style commun à tous les blocs gris
+   -------------------------------------------------------------------------- */
+.historicMenu,
+.dictionnaryMenu,
+.stats,
+.demandeChat,
+.leaderboard {
+    background: var(--gris-bloc);
+    padding: var(--espace) 1rem;
+}
+
+/* Titres h2 : style par défaut, on les adapte bloc par bloc */
+h2 {
+    margin: 0 0 0.5rem;
+    font-weight: 400;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Boutons : tous les liens "bouton" partagent le même look
+   -------------------------------------------------------------------------- */
+.headerMenu a:not(:last-child),
+.historicMenu a,
+.dictionnaryMenu a {
+    display: inline-block;         /* nécessaire pour appliquer padding/arrondi */
+    background: var(--brique);
+    color: var(--blanc);
+    text-decoration: none;         /* enlève le soulignement */
+    border-radius: var(--rayon);
+    transition: background 0.15s;
+}
+
+.headerMenu a:not(:last-child):hover,
+.historicMenu a:hover,
+.dictionnaryMenu a:hover {
+    background: var(--brique-fonce);
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Historique des dernières parties
+   -------------------------------------------------------------------------- */
+.historicMenu {
+    display: flex;
+    flex-direction: column;        /* contenu empilé verticalement */
+}
+
+.historicMenu h2 {
+    font-size: 1rem;               /* petit titre, comme sur la maquette */
+}
+
+.historicMenu a {
+    align-self: flex-start;        /* bouton à gauche, pas étiré */
+    margin-top: auto;              /* collé en bas du bloc */
+    padding: 0.5rem 1.4rem;
+    font-size: 1.4rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   9. Dictionnaire
+   -------------------------------------------------------------------------- */
+.dictionnaryMenu {
+    display: flex;
+    flex-direction: column;
+}
+
+.dictionnaryMenu a {
+    align-self: center;            /* bouton centré horizontalement */
+    margin-top: auto;
+    padding: 0.5rem 1.4rem;
+    font-size: 1.4rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. Statistiques
+   -------------------------------------------------------------------------- */
+.stats h2 {
+    font-size: 1.7rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   11. Demandes de chat
+   Le <form> devient une "pilule" blanche : nom à gauche, deux ronds à droite.
+   -------------------------------------------------------------------------- */
+.demandeChat h2 {
+    font-size: 1rem;
+}
+
+.demandeChat form {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--blanc);
+    border-radius: 999px;          /* très grand arrondi = forme de pilule */
+    padding: 0.4rem 0.8rem;
+}
+
+.demandeChat label {
+    flex: 1;                       /* prend toute la place restante */
+}
+
+/* Les <input type="submit"> deviennent des ronds de couleur.
+   font-size: 0 cache le texte "accept"/"refuse" (le bouton reste cliquable). */
+.demandeChat input[type="submit"] {
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    font-size: 0;
+    cursor: pointer;
+}
+
+/* Sélecteur d'attribut : cible selon la valeur du bouton */
+.demandeChat input[value="accept"] { background: var(--vert); }
+.demandeChat input[value="refuse"] { background: var(--rouge); }
+
+.demandeChat input[type="submit"]:hover {
+    filter: brightness(0.85);
+}
+
+
+/* --------------------------------------------------------------------------
+   12. Leaderboard
+   Un mini-grille interne :
+   - titre en haut sur toute la largeur
+   - liste scrollable à gauche, avec la position du joueur en dessous
+   - colonne des catégories à droite
+   -------------------------------------------------------------------------- */
+.leaderboard {
+    display: grid;
+    grid-template-columns: 1fr 4.5rem;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+        "titre titre"
+        "liste cat"
+        "moi   cat";
+    column-gap: 0.6rem;
+    min-height: 14rem;
+}
+
+/* Titre optionnel : ajoute <h2>LeaderBoard</h2> dans le HTML */
+.leaderboard h2 {
+    grid-area: titre;
+    font-size: 1.7rem;
+}
+
+.leaderboardMain {
+    grid-area: liste;
+    background: var(--blanc);
+    padding: 0.4rem;
+    font-size: 0.85rem;
+    overflow-y: auto;              /* barre de défilement si la liste déborde */
+}
+
+.ownPosition {
+    grid-area: moi;
+    background: var(--blanc);
+    border-top: 1px solid var(--noir);   /* le trait de séparation de la maquette */
+    padding: 0.4rem;
+    font-size: 0.85rem;
+}
+
+.leaderboardCategorie {
+    grid-area: cat;
+    background: var(--blanc);
+    padding: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;       /* boutons au milieu verticalement */
+    gap: 0.3rem;
+}
+
+/* Les boutons de catégorie ressemblent à du simple texte (comme la maquette) */
+.leaderboardCategorie input[type="submit"] {
+    width: 100%;
+    background: none;
+    border: 0;
+    padding: 0.1rem 0;
+    font: inherit;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.leaderboardCategorie input[type="submit"]:hover {
+    text-decoration: underline;
+}
+
+
+/* --------------------------------------------------------------------------
+   13. Bouton Déconnexion
+   Dans le HTML c'est un <form action="logout.php"> contenant un
+   <input type="submit">. On cible le formulaire par son attribut action.
+   -------------------------------------------------------------------------- */
+form[action="logout.php"] {
+    align-self: start;
+    margin: 0;
+}
+
+form[action="logout.php"] input[type="submit"] {
+    background: var(--bleu);
+    color: var(--blanc);
+    border: 0;
+    border-radius: var(--rayon);
+    font: inherit;                 /* reprend la police de la page (les boutons ont la leur par défaut) */
+    font-size: 1.7rem;
+    padding: 0.8rem 2.6rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+form[action="logout.php"] input[type="submit"]:hover {
+    background: var(--bleu-fonce);
+}
+
+
+/* --------------------------------------------------------------------------
+   14. Accessibilité : contour visible quand on navigue au clavier
+   -------------------------------------------------------------------------- */
+a:focus-visible,
+input[type="submit"]:focus-visible {
+    outline: 3px solid var(--noir);
+    outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   15. Responsive : sur petit écran (tablette/téléphone), tout s'empile
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+    body {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        grid-template-rows: none;   /* en une colonne, chaque bloc garde sa hauteur */
+        grid-template-areas:
+            "titre"
+            "entete"
+            "stats"
+            "historique"
+            "chat"
+            "leaderboard"
+            "dico"
+            "deconnexion";
+    }
+
+    h1 {
+        font-size: 1.2rem;
+    }
+}
