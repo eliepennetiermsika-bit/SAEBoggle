@@ -65,7 +65,6 @@
         <main class="carte">
             <h2 class="carte__titre">Nouvel utilisateur</h2>
             <form  action="#" method="post">
-                <input type="hidden" name="csrf" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
                 <input type="hidden" name="action" value="createAccount">
                 <label for="validUsername">Entre un nom d'utilisateur valide</label><br>
                 <input type="text" id="newUsername" name="newUsername" required value='<?= htmlspecialchars($newUsername, ENT_QUOTES, 'UTF-8') ?>'><br>
