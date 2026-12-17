@@ -26,7 +26,7 @@
                 exit();
             } else {
                 $hashFactice = getenv('HASH_FACTICE') ?? '';
-                if ($hashFactice && $hashFactice !== '') {
+                if (!$hashFactice || $hashFactice === '') {
                     error_log('Fake Hash not defined, security problem');
                 }
                 password_verify($_POST['mot_de_passe'] ?? '', $hashFactice);
