@@ -27,7 +27,7 @@
     void
     {
         $cle = getenv('RELAI_API_KEY');
-        if ($cle || $cle === '') {
+        if (!$cle || $cle === '') {
             error_log('Relais : variable RELAI_API_KEY absente');
             exit();
         }
