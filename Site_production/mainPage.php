@@ -8,10 +8,11 @@
         verifier_csrf();
     }
 
-    $username = $_SESSION['username'];
-    $pp = $_SESSION['profilePicture'];
-    $mail = $_SESSION['mail'];
-    $id = $_SESSION['id'];
+    $user = $_SESSION['user'];
+    $username = $user['username'];
+    $pp = $user['profilePicture'];
+    $mail = $user['mail'];
+    $id = $user['id'];
 
     $categorie = $_GET['filterAnswer'] ?? '';
 
