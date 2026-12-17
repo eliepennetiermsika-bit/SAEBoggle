@@ -32,7 +32,7 @@ function est_verrouille(PDO $pdo, string $username): bool
 // Note un échec de connexion. À appeler pour un compte inconnu ET pour un mauvais mot de passe.
 function enregistrer_echec(PDO $pdo, string $username): void
 {
-    $pdo->prepare("INSERT INTO public.php_tentatives (email_hache, ip_hachee, horodatage) VALUES (:e, :i, :h)")
+    $pdo->prepare("INSERT INTO public.tentatives (email_hache, ip_hachee, horodatage) VALUES (:e, :i, :h)")
         ->execute([
             ':e' => cle_de_comptage($username),
             ':i' => cle_de_comptage($_SERVER['REMOTE_ADDR'] ?? ''),
